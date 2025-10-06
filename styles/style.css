@@ -1,0 +1,409 @@
+/* 1. HTML y Body sin padding ni margin, y con la fuente de juego */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; 
+    font-family: 'Roboto', sans-serif; 
+}
+
+/* --- Keyframes de Animación (0.55s) --- */
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideInTop { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes casillaFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Estilos del Body y Contenedor Principal --- */
+
+body {
+    background-image: url('../images/fondo.png'); 
+    background-size: cover;
+    background-position: center;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+#game-container {
+    /* Mínimo de 955px de ancho y 600px de alto */
+    min-width: 955px;
+    min-height: 600px;
+    width: 955px;
+    height: 600px;
+    display: none; 
+    overflow: hidden; 
+}
+
+.game-panel {
+    height: 600px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative; 
+    box-sizing: border-box;
+}
+
+#indicators-panel {
+    width: 305px;
+    background-image: url('../images/indicadores.png');
+    transform: translateY(-100%); 
+    opacity: 0;
+}
+
+/* --- Estilos de Indicadores --- */
+
+#nombre-container {
+    position: absolute;
+    left: 104px; 
+    top: 302px;
+    width: 118px;
+    height: 99px;
+    font-size: 33px; 
+    color: white; 
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: break-word; 
+}
+
+.indicator-text, .indicator-count {
+    position: absolute;
+    width: 105px;
+    font-size: 14px;
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    background-color:rgba(255,255,255,0.75); 
+}
+
+#text-aciertos { left: 110px; top: 83px; }
+#text-errores { left: 110px; top: 162px; }
+#count-aciertos { left: 110px; top: 118px; font-size: 20px; }
+#count-errores { left: 110px; top: 200px; font-size: 20px; }
+
+/* Botón Reiniciar (posición ajustada) */
+#btn-reiniciar-indicador {
+    position: absolute; 
+    left: 110px; /* Posición left: 55px + 55px = 110px */
+    top: 476px; 
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #A32900; 
+    color: white;
+    border: 3px solid #8B0000;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+#btn-reiniciar-indicador:hover {
+    background-color: #D34300;
+}
+
+
+/* --- Estilos del Tablero y Casillas --- */
+
+#board-panel {
+    width: 650px;
+    background-image: url('../images/tablero.png');
+    transform: translateX(100%); 
+    opacity: 0;
+    position: relative; 
+}
+
+.animate-board { animation: slideInRight 0.55s ease-out forwards; }
+.animate-indicators { animation: slideInTop 0.55s ease-out forwards; }
+
+/* Casillas */
+.casilla {
+    width: 54px;
+    height: 60px; 
+    position: absolute; 
+    opacity: 0; 
+}
+
+/* Contenido de la casilla (Ficha, Acierto, Error) */
+.casilla-ficha, .casilla-acierto, .casilla-error {
+    width: 54px;
+    height: 60px; 
+    position: absolute; 
+    top: 0;
+    left: 0;
+    background-size: 100% 100%; 
+    transition: transform 0.8s ease; 
+}
+
+.casilla-acierto, .casilla-error {
+    display: none; 
+    opacity: 0;
+}
+
+.casilla-show { animation: casillaFadeIn 0.33s forwards; }
+
+.casilla-boton {
+    width: 44px;
+    height: 34px;
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    cursor: pointer;
+}
+.ficha-hide {
+    opacity: 0;
+    transition: opacity 0.55s; 
+}
+
+/* --- Contenedor de Preguntas --- */
+
+#pregunta-container {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none; 
+    justify-content: center;
+    align-items: flex-start; 
+    z-index: 1000;
+    background-image: url('../images/fondo.png'); 
+    background-size: cover;
+    background-position: center;
+}
+
+#pregunta-tablero { 
+    width: 655px;
+    height: 600px;
+    margin-top: 20px; 
+    background-image: url('../images/fondo-preguntas.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative; 
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#pregunta-tablero h2 {
+    font-size: 23px;
+    color: #000;
+    text-align: center;
+    font-weight: bold;
+    background-color: rgba(252,255,255,0.75);
+    padding: 23px;
+    border-radius: 23px;
+    margin: 100px 100px 23px 100px;
+    max-width: 90%;
+}
+
+.opcion-respuesta {
+    width: 80%;
+    padding: 10px;
+    margin: 8px;
+    max-width:359px;
+    font-size: 12px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+    background-color: white;
+    color: #4B5320; 
+    border: 3px solid #4B5320; 
+    transition: background-color 0.2s, color 0.2s;
+    user-select: none;
+}
+
+.opcion-respuesta:hover, .opcion-respuesta.selected {
+    background-color: #4B5320; 
+    color: white;
+}
+
+#btn-enviar {
+    margin-top: 10px;
+    bottom: 30px;
+    padding: 15px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    color: white;
+    background-color: #007F66; 
+    border: none;
+    border-radius: 23px; 
+    opacity: 0.75; 
+    pointer-events: none; 
+}
+
+#btn-enviar.enabled {
+    opacity: 1;
+    pointer-events: all;
+    background-color: #00A380; 
+}
+
+/* --- ESTILOS DE FEEDBACK ACTUALIZADOS --- */
+#feedback-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* 1. Tamaño de fuente para el mensaje principal (ACIERTO/ERROR) */
+    font-size: 33px; 
+    font-weight: bold; 
+    
+    /* Color del texto principal y de indicación en blanco */
+    color: white; 
+    border-color: #8B0000; 
+
+    background-color: rgba(0, 0, 0, 0.95); 
+    padding: 30px 40px; 
+    text-align: center; 
+    border-style: solid;
+    border-width: 10px; 
+    border-radius: 23px; 
+    display: none; /* Oculto por defecto */
+}
+
+/* Aplicar la estructura flex cuando el JS lo requiere (para centrar y la estructura p) */
+#pregunta-tablero #feedback-message[style*="display: flex"] {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 2. Estilo para el texto de la respuesta correcta dentro del feedback (INDICACIÓN) */
+#feedback-message p {
+    font-size: 23px; 
+    color: white; /* Asegura el color blanco para el texto de indicación */
+    margin-top: 15px; 
+    font-weight: normal; 
+    max-width: 400px;
+    line-height: 1.2; 
+}
+/* --- FIN ESTILOS DE FEEDBACK ACTUALIZADOS --- */
+
+
+/* --- Contenedor de Resultados Finales --- */
+
+#results-container {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none; 
+    justify-content: center;
+    align-items: center; 
+    z-index: 1000;
+    background-image: url('../images/fondo.png'); 
+    background-size: cover;
+    background-position: center;
+}
+
+#results-panel {
+    /* Estilos solicitados: Fondo blanco, ancho máximo y padding */
+    max-width: 399px;
+    width: 90%; 
+    background-color: white; 
+    padding: 23px; 
+    box-sizing: border-box;
+    border-radius: 10px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #4B5320; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#results-panel h2 {
+    font-size: 30px;
+    color: #007F66;
+    margin-bottom: 20px;
+}
+
+#results-panel p {
+    font-size: 20px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+#btn-reiniciar-final {
+    padding: 15px 30px;
+    margin-top: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    background-color: #00A380;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+
+/* --- Estilos de la Pantalla de Inicio --- */
+
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    background-image: url('../images/fondo.png'); 
+    background-size: cover;
+    z-index: 1001; 
+}
+
+#start-panel {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#start-panel h2 {
+    font-size: 28px;
+    color: #4B5320;
+    margin-bottom: 20px;
+}
+
+#start-panel label {
+    font-weight: bold;
+    color: #007F66;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+#start-panel input, #start-panel select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid #007F66;
+    font-size: 16px;
+    width: 250px;
+    margin: 5px auto;
+}
+
+#btn-iniciar-juego {
+    padding: 15px 30px;
+    margin-top: 20px;
+    font-size: 18px;
+    cursor: pointer;
+    background-color: #007F66;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: opacity 0.3s;
+}
+
+#btn-iniciar-juego.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}

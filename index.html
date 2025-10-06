@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las células vegetales</title>
+    <link rel="icon" type="image/png" href="images/favicon.png"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div id="start-screen">
+        <div id="start-panel">
+            <h2>¡Bienvenido/a al Juego de Las células Vegetales!</h2>
+            
+            <label for="nombre-usuario">Tu Nombre (máx. 23 letras):</label>
+            <input type="text" id="nombre-usuario" maxlength="23" value="Jugador 1" placeholder="Ej: Biólogo Experto">
+            
+            <label for="num-preguntas">Número de Preguntas:</label>
+            <select id="num-preguntas">
+                </select>
+            
+            <button id="btn-iniciar-juego" class="disabled" disabled>Iniciar Juego</button>
+            <div id="start-feedback"></div>
+        </div>
+    </div>
+    <div id="game-container">
+        <div id="indicators-panel" class="game-panel"> 
+            <div id="nombre-container"></div>
+            
+            <div id="text-aciertos" class="indicator-text">ACIERTOS</div> 
+            <div id="count-aciertos" class="indicator-count">0</div>
+            
+            <div id="text-errores" class="indicator-text">ERRORES</div>
+            <div id="count-errores" class="indicator-count">0</div>
+
+            <button id="btn-reiniciar-indicador">Reiniciar</button>
+        </div>
+
+        <div id="board-panel" class="game-panel"> 
+            </div>
+    </div>
+
+    <div id="pregunta-container">
+        <div id="pregunta-tablero">
+            </div>
+    </div>
+    
+    <div id="results-container">
+        <div id="results-panel">
+            </div>
+    </div>
+
+    <script src="scripts/game.js"></script>
+</body>
+</html>
